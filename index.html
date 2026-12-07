@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Gustavo Ferreira</title>
+<meta name="description" content="Portfólio de Gustavo Ferreira, desenvolvedor de software em João Pessoa (PB). Reúne sistemas de gestão para associações, RH e engenharia elétrica, apps mobile, projetos em Unity e Godot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef;
+  --surface:#ffffff;
+  --ink:#1d1b18;
+  --muted:#6b665d;
+  --line:#dcd7cc;
+  --accent:#1f6f5c;
+  --accent-soft:#dcebe6;
+  --font-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161513;
+    --surface:#1f1e1b;
+    --ink:#ece9e1;
+    --muted:#a29d91;
+    --line:#3a3832;
+    --accent:#7fc7b1;
+    --accent-soft:#213a34;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161513;
+  --surface:#1f1e1b;
+  --ink:#ece9e1;
+  --muted:#a29d91;
+  --line:#3a3832;
+  --accent:#7fc7b1;
+  --accent-soft:#213a34;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+}
+main{
+  max-width:960px;
+  margin:0 auto;
+  padding:48px 20px 72px;
+}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+header.hero{
+  padding-bottom:32px;
+  border-bottom:1px solid var(--line);
+}
+.kicker{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 12px;
+}
+h1{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:clamp(36px, 6vw, 52px);
+  line-height:1.1;
+  margin:0 0 16px;
+  text-wrap:balance;
+}
+.lead{
+  font-size:18px;
+  color:var(--muted);
+  margin:0;
+  max-width:60ch;
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin:20px 0 0;
+  padding:0;
+  list-style:none;
+  font-size:14px;
+  color:var(--muted);
+}
+
+section{
+  padding:40px 0;
+  border-bottom:1px solid var(--line);
+}
+section:last-of-type{border-bottom:none}
+h2{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:28px;
+  margin:0 0 6px;
+}
+.section-sub{
+  margin:0 0 24px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* Experiência */
+.job{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:8px 24px;
+  padding:0 0 24px;
+}
+.job + .job{padding-top:24px;border-top:1px solid var(--line)}
+.period{font-family:var(--font-mono);font-size:13px;color:var(--muted);padding-top:3px}
+.job h3{font-size:17px;margin:0 0 4px;font-weight:600}
+.job p{margin:0;color:var(--muted)}
+@media (max-width:560px){ .job{grid-template-columns:1fr} }
+
+/* Cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:16px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent);
+  border-radius:8px;
+  padding:22px 24px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.card-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px 12px;
+}
+.card h3{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:500;
+  margin:0;
+  line-height:1.2;
+}
+.status{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:3px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.card p{margin:0;color:var(--ink);font-size:15px}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:auto 0 0;
+  padding:4px 0 0;
+  list-style:none;
+}
+.tags li{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:2px 7px;
+}
+
+/* Habilidades */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:24px;
+}
+.skills h3{font-size:15px;margin:0 0 8px;font-weight:600}
+.skills ul{margin:0;padding:0;list-style:none;color:var(--muted)}
+.skills li{padding:3px 0}
+
+/* Formação */
+.edu h3{font-size:17px;margin:0 0 4px;font-weight:600}
+.edu p{margin:0;color:var(--muted)}
+
+footer{
+  margin-top:8px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  font-size:15px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="kicker">Portfólio · João Pessoa, PB</p>
+  <h1>Gustavo Alfredo Vitorino Ferreira</h1>
+  <p class="lead">Desenvolvedor de software com experiência em apps mobile e web, sistemas de gestão e desenvolvimento de jogos com Unity e Godot. Disponível para projetos comerciais e colaborações.</p>
+  <ul class="meta">
+    <li>Paraíba, Brasil</li>
+  </ul>
+</header>
+
+<section id="experiencia">
+  <h2>Experiência</h2>
+  <p class="section-sub">Trajetória profissional</p>
+  <div class="job">
+    <div class="period">2026 – atual</div>
+    <div>
+      <h3>Desenvolvedor freelancer</h3>
+      <p>Desenvolvo aplicações mobile e web para clientes, com Flutter, React Native e Nuxt, além de jogos com Unity, acompanhando cada projeto desde o levantamento de requisitos até a publicação.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="period">2025 – 2026</div>
+    <div>
+      <h3>Desenvolvedor Fullstack · Progess</h3>
+      <p>Desenvolvimento de aplicações mobile e web com Flutter, React Native e Nuxt. Integração com APIs REST, implementação de regras de negócio e fluxos completos de usuário, e estruturação de código com Clean Architecture. Atuação nos projetos Progess, Patronal e Servsim.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="period">2024 – 2025</div>
+    <div>
+      <h3>Desenvolvedor mobile · Engeselt Softwares (estágio)</h3>
+      <p>Desenvolvimento de aplicações Android com Kotlin e Flutter, criação de interfaces e integração com APIs REST. Trabalhei com sincronização de dados online e offline, correção de bugs e otimização de performance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sistemas">
+  <h2>Sistemas em que atuei</h2>
+  <p class="section-sub">Produtos desenvolvidos nas empresas em que trabalhei</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Progess</h3>
+      </div>
+      <p>Sistema para colônias, associações e sindicatos. Controla os associados e reúne as informações da instituição em um só lugar.</p>
+      <ul class="tags"><li>Associações</li><li>Gestão de associados</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>eProject</h3>
+      </div>
+      <p>Sistema de apoio à equipe de engenharia na instalação elétrica de postes e redes.</p>
+      <ul class="tags"><li>Engenharia elétrica</li><li>Operação em campo</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>eUnite</h3>
+      </div>
+      <p>Sistema de RH para gestão de pessoas e funcionários, com controle de patrimônio e outros módulos administrativos.</p>
+      <ul class="tags"><li>RH</li><li>Patrimônio</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Servsim</h3>
+      </div>
+      <p>Sistema de parceiros da Progess com benefícios aos usuários. Publiquei o app na Play Store, cuidando dos ajustes de build, assinatura e requisitos da loja.</p>
+      <ul class="tags"><li>React Native</li><li>Play Store</li><li>Benefícios</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="projetos">
+  <h2>Projetos</h2>
+  <p class="section-sub">Trabalhos próprios e em andamento</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Gestão Resolve</h3>
+      </div>
+      <p>App para prefeituras que gerencia a infraestrutura da cidade. Os cidadãos relatam problemas urbanos com geolocalização, e a prefeitura acompanha cada demanda.</p>
+      <ul class="tags"><li>Flutter</li><li>Riverpod</li><li>Clean Architecture</li><li>Geolocalização</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Gestão Colônias</h3>
+        <span class="status">Em avaliação para produção</span>
+      </div>
+      <p>Sistema de gestão para colônias, com controle de associados e informações da instituição. Faz a leitura automática dos documentos dos associados.</p>
+      <ul class="tags"><li>Leitura de documentos</li><li>Gestão de associados</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Bússola</h3>
+        <span class="status">Em desenvolvimento</span>
+      </div>
+      <p>Sistema de gestão de campanha eleitoral. Cobre controle de territórios, montagem de campanha, assessoria de comunicação, pesquisas e planejamento estratégico.</p>
+      <ul class="tags"><li>Planejamento</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Fish or Die</h3>
+        <span class="status">Em desenvolvimento</span>
+      </div>
+      <p>Jogo 3D de pesca em Unity, com barco pesqueiro, arpão, canhão e minijogos. Atuo no design de mecânicas, na economia e no roteiro.</p>
+      <ul class="tags"><li>Unity</li><li>Game design</li><li>3D</li></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Três Porquinhos</h3>
+        <span class="status">Em planejamento</span>
+      </div>
+      <p>Tower defense sobre a história dos Três Porquinhos, feito para a game jam do Brasília Game Hub com tema de domínio público. A primeira versão terá apenas o lado de defesa dos porcos.</p>
+      <ul class="tags"><li>Tower defense</li><li>Game jam</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="habilidades">
+  <h2>Habilidades</h2>
+  <p class="section-sub">Ferramentas e tecnologias</p>
+  <div class="skills">
+    <div>
+      <h3>Mobile</h3>
+      <ul>
+        <li>Flutter</li>
+        <li>React Native</li>
+        <li>Kotlin</li>
+        <li>Android nativo com Jetpack Compose</li>
+        <li>Android com Views e XML</li>
+        <li>Java</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Web e back-end</h3>
+      <ul>
+        <li>Nuxt</li>
+        <li>Node.js</li>
+        <li>Supabase</li>
+        <li>PostgreSQL</li>
+        <li>SQLite</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Jogos e automação</h3>
+      <ul>
+        <li>Unity</li>
+        <li>Godot</li>
+        <li>n8n e Docker</li>
+        <li>Produtividade com IA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="formacao" class="edu">
+  <h2>Formação</h2>
+  <h3>Bacharelado em Ciência da Computação</h3>
+  <p>UNIAMÉRICA Descomplica</p>
+</section>
+
+<footer>
+  Contato: gustavo64501@gmail.com · <a href="https://www.linkedin.com/in/gustaf-alfredo/">LinkedIn</a>
+</footer>
+
+</main>
+</body>
+</html>
